@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zope.app.security"
-version = "8.1"
+version = "8.2.dev0"
 description = "ZMI Views For Zope3 Security Components"
 license = "ZPL-2.1"
 classifiers = [
