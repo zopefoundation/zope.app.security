@@ -7,6 +7,72 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "zope.app.security"
+version = "8.1.dev0"
+description = "ZMI Views For Zope3 Security Components"
+license = "ZPL-2.1"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP",
+    "Framework :: Zope :: 3",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Zope Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "zope.app.localpermission",
+    "zope.app.pagetemplate",
+    "zope.app.publisher",
+    "zope.authentication",
+    "zope.i18n",
+    "zope.i18nmessageid",
+    "zope.interface",
+    "zope.principalregistry",
+    "zope.publisher >= 4.3.1",
+    "zope.security",
+    "zope.securitypolicy",
+    "zope.login",
+]
+keywords = [
+    "zope",
+    "security",
+    "authentication",
+    "principal",
+    "ftp",
+    "http",
+]
+
+[project.optional-dependencies]
+test = [
+    "zope.app.wsgi",
+    "zope.testrunner >= 6.4",
+    "webtest",
+]
+
+[project.urls]
+Source = "http://github.com/zopefoundation/zope.app.security"
+Issues = "https://github.com/zopefoundation/zope.app.security/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/zope.app.security/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["zope.app.security"]
@@ -29,3 +95,11 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "src/zope/app/security/browser/authutilitysearchview.rst", "src/zope/app/security/browser/loginlogout.rst", "CHANGES.rst"]}
+
+[tool.zest-releaser]
+create-wheel = false
+extra-message = ""
+upload-pypi = false
